@@ -517,7 +517,7 @@ function initAudio(){try{actx=new (window.AudioContext||window.webkitAudioContex
   const o1=actx.createOscillator(),o2=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o1.type='sawtooth';o2.type='square';o2.detune.value=-1200;
   f.type='lowpass';f.frequency.value=500;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(actx.destination);o1.start();o2.start();eng={o1,o2,f,g};
   const so=actx.createOscillator(),sg=actx.createGain();so.type='triangle';sg.gain.value=0;so.connect(sg);sg.connect(actx.destination);so.start();siren={so,sg};}catch{}}
-function toggleRadio(){radioOn=!radioOn;music.muted=!radioOn;$('radio').classList.toggle('off',!radioOn);}
+function toggleRadio(){radioOn=!radioOn;music.muted=!radioOn;$('radio').classList.toggle('off',!radioOn);if(radioOn&&S.mode==='play'&&!S.paused)music.play().catch(()=>{});}
 $('radio').addEventListener('click',toggleRadio);
 
 /* ---------- menu / flow ---------- */
