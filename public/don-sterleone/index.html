@@ -578,7 +578,7 @@ function updateCops(dt){S.busted=Math.max(0,S.busted-dt);
     const moved=Math.hypot(o.x-c.x,o.z-c.z);c.stuck=moved<c.v*dt*.3?c.stuck+dt:0;c.x=o.x;c.z=o.z;
     if(c.stuck>2.2||d>420){const p=farRoadPoint(90,180);c.x=p[0];c.z=p[1];c.stuck=0;c.v=0;}
     if(d<4.4&&c.cool<=0){const loss=Math.min(S.cash,1500+S.heat*500);S.cash-=loss;store.set({cash:S.cash,jobsDone:S.jobsDone});c.cool=3;c.v=0;
-      car.vx+=dx/d*10;car.vz+=dz/d*10;car.shake=.8;toast(loss?`-$${loss.toLocaleString()}`:'Rammed','#ff5a5a','Cops shook you down. Lose them.');}
+      const nx=d>1e-6?dx/d:Math.sin(c.h),nz=d>1e-6?dz/d:Math.cos(c.h);car.vx+=nx*10;car.vz+=nz*10;car.shake=.8;toast(loss?`-$${loss.toLocaleString()}`:'Rammed','#ff5a5a','Cops shook you down. Lose them.');}
     c.m.position.set(c.x,0,c.z);c.m.rotation.y=c.h;for(const w of c.m.userData.wheels)w.spin.rotation.x+=c.v*dt/.42;
     const on=(S.t*6|0)%2;const [,,m1,m2]=c.m.userData.bar;m1.color.copy(hdr(0xff1030,on?7:.4));m2.color.copy(hdr(0x2050ff,on?.4:7));}
   if(siren){const near=cops.length?Math.min(...cops.map(c=>Math.hypot(car.x-c.x,car.z-c.z))):999;siren.sg.gain.value=S.paused?0:clamp(1-near/160,0,1)*.025;siren.so.frequency.value=(S.t*1.6%1<.5)?740:560;}
